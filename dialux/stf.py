@@ -258,7 +258,11 @@ def escribir(estancias: list[Estancia], destino: str | Path, proyecto: str = "MC
     ruta.parent.mkdir(parents=True, exist_ok=True)
     # Fin de línea de Windows y latin-1: es un formato de intercambio antiguo y DIALux evo corre
     # en Windows. Si algún acento se ve mal al importar, aquí es donde se cambia.
-    ruta.write_text("\r\n".join(lineas) + "\r\n", encoding="latin-1", errors="replace")
+    # newline="" porque los \r\n ya van escritos: sin él, Python en Windows convierte cada \n en
+    # \r\n al guardar y el fichero sale con \r\r\n (medido el 30/11/2026 en Windows 11: fallaba
+    # la prueba de los finales de línea; en el Mac no pasa, porque allí no se convierte nada).
+    ruta.write_text("\r\n".join(lineas) + "\r\n", encoding="latin-1", errors="replace",
+                    newline="")
     return ruta
 
 
