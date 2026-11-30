@@ -301,6 +301,19 @@ En Windows, las rutas van con doble barra: `"C:\\Users\\tu-usuario\\.venvs\\mcp_
 Si ODA File Converter no está en su carpeta habitual, se le indica con
 `"env": {"ODA_FILE_CONVERTER": "ruta al ejecutable"}`.
 
+En Codex (la aplicación de escritorio, la CLI y la extensión comparten configuración): añadir el
+servidor a `~/.codex/config.toml` y reiniciar Codex. En Windows las rutas van entre comillas
+simples, que es como TOML las lee sin tocar las barras.
+
+```toml
+[mcp_servers.dialux]
+command = 'C:\Users\tu-usuario\.venvs\mcp_dialux\Scripts\python.exe'
+args = ['C:\ruta\al\proyecto\server.py']
+```
+
+La guía completa para instalarlo en Codex desde cero, en inglés, está en
+[docs/INSTALL-CODEX.md](docs/INSTALL-CODEX.md).
+
 ## Estructura
 
 ```
